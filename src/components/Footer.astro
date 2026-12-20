@@ -1,0 +1,124 @@
+---
+import { siteConfig, getWhatsAppUrl } from '../data/site';
+
+const { clinic, navLinks, treatments, demoBanner } = siteConfig;
+const whatsappHref = getWhatsAppUrl();
+---
+
+<footer class="border-t border-white/10 bg-teal-deep pt-14 pb-24 text-ivory md:pb-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="md:col-span-5">
+        <a
+          href="#top"
+          class="inline-flex min-h-[44px] items-center gap-3 rounded-lg"
+          aria-label={`${clinic.name} — Back to top`}
+        >
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 48 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="shrink-0"
+            aria-hidden="true"
+          >
+            <rect width="48" height="48" rx="12" fill="#0B2E2F" stroke="#C59B5F" stroke-opacity="0.45" />
+            <path
+              d="M24 11.5c-4.9 0-9.2 3.1-9.2 8.2 0 3.7 1.7 6.3 2.7 9.6.8 2.6 1.2 6.8 3.2 6.8 1.5 0 1.9-3.6 3.3-3.6s1.8 3.6 3.3 3.6c2 0 2.4-4.2 3.2-6.8 1-3.3 2.7-5.9 2.7-9.6 0-5.1-4.3-8.2-9.2-8.2Z"
+              stroke="#F7FAF9"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M19.5 18.5c1.8 1.6 3.5 2.2 4.5 2.2s2.7-.6 4.5-2.2"
+              stroke="#C59B5F"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <circle cx="24" cy="15.2" r="1.35" fill="#C59B5F" />
+          </svg>
+
+          <span class="flex flex-col leading-none">
+            <span class="font-display text-2xl font-semibold text-ivory">
+              {clinic.name}
+            </span>
+            <span class="mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-gold">
+              {clinic.tagline}
+            </span>
+          </span>
+        </a>
+
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-ivory/75">
+          Gentle, modern dentistry designed around patient comfort, strict Class-B sterilization, and clear upfront ₹ estimates.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="md:col-span-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+          Quick Links
+        </p>
+        <ul class="mt-4 space-y-1.5">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-flex min-h-[38px] items-center text-sm text-ivory/80 transition-colors hover:text-gold"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Address & Timings -->
+      <div class="md:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
+          Sector 43 Clinic
+        </p>
+        <p class="mt-4 text-sm leading-relaxed text-ivory/85">
+          {clinic.address}
+        </p>
+        <p class="mt-2.5 text-sm leading-relaxed text-ivory/75">
+          {clinic.hours}
+        </p>
+        <div class="mt-4 flex flex-wrap gap-4 text-sm">
+          <a
+            href={clinic.phoneHref}
+            class="inline-flex min-h-[40px] items-center font-medium text-ivory underline decoration-ivory/30 underline-offset-4 transition-colors hover:text-gold hover:decoration-gold"
+          >
+            {clinic.phoneDisplay}
+          </a>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[40px] items-center font-medium text-gold underline decoration-gold/40 underline-offset-4 transition-colors hover:text-ivory hover:decoration-ivory"
+          >
+            WhatsApp (Demo)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal & Demo Credit -->
+    <div class="mt-10 border-t border-white/12 pt-6 text-xs leading-relaxed text-ivory/70">
+      <p>{treatments.pricingDisclaimer}</p>
+      <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {clinic.name}. All names, doctors, and numbers shown are placeholders.
+        </p>
+        <p class="font-semibold text-gold">
+          Demo Website — Sample Concept
+        </p>
+      </div>
+      <p class="sr-only">{demoBanner}</p>
+    </div>
+  </div>
+</footer>

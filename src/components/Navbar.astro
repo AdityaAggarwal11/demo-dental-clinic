@@ -1,0 +1,172 @@
+---
+import { siteConfig } from '../data/site';
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-line/90 bg-ivory/90 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- Brand Lockup -->
+    <a
+      href="#top"
+      class="group inline-flex min-h-[44px] items-center gap-3 rounded-lg pr-2"
+      aria-label={`${siteConfig.clinic.name} — Home`}
+    >
+      <svg
+        width="38"
+        height="38"
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        class="shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
+        aria-hidden="true"
+      >
+        <rect width="48" height="48" rx="12" fill="#0F3D3E" />
+        <path
+          d="M24 11.5c-4.9 0-9.2 3.1-9.2 8.2 0 3.7 1.7 6.3 2.7 9.6.8 2.6 1.2 6.8 3.2 6.8 1.5 0 1.9-3.6 3.3-3.6s1.8 3.6 3.3 3.6c2 0 2.4-4.2 3.2-6.8 1-3.3 2.7-5.9 2.7-9.6 0-5.1-4.3-8.2-9.2-8.2Z"
+          stroke="#F7FAF9"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M19.5 18.5c1.8 1.6 3.5 2.2 4.5 2.2s2.7-.6 4.5-2.2"
+          stroke="#C59B5F"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <circle cx="24" cy="15.2" r="1.35" fill="#C59B5F" />
+      </svg>
+
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-[1.45rem] sm:text-[1.6rem] font-semibold tracking-[-0.01em] text-teal-deep">
+          {siteConfig.clinic.name}
+        </span>
+        <span class="mt-0.5 hidden text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted sm:block">
+          {siteConfig.clinic.tagline}
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+      {
+        siteConfig.navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="inline-flex min-h-[44px] items-center text-sm font-medium text-ink-muted transition-colors hover:text-teal-deep"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+
+      <a
+        href="#book"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-teal-deep px-5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-hover hover:shadow-md"
+      >
+        Book Visit
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-white text-teal-deep transition-colors hover:bg-sage md:hidden"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-panel"
+    >
+      <svg
+        id="menu-icon-open"
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16" />
+        <path d="M4 12h16" />
+        <path d="M4 17h16" />
+      </svg>
+      <svg
+        id="menu-icon-close"
+        class="hidden h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12" />
+        <path d="M18 6l-12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div
+    id="mobile-nav-panel"
+    class="hidden border-t border-line bg-ivory md:hidden"
+  >
+    <nav
+      class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
+      aria-label="Mobile navigation"
+    >
+      {
+        siteConfig.navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-mobile-nav-link
+            class="flex min-h-[46px] items-center rounded-xl px-4 text-[15px] font-medium text-ink transition-colors hover:bg-sage hover:text-teal-deep"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <div class="mt-2 pt-2 border-t border-line">
+        <a
+          href="#book"
+          data-mobile-nav-link
+          class="flex min-h-[48px] w-full items-center justify-center rounded-full bg-teal-deep px-5 text-sm font-semibold text-white transition-colors hover:bg-teal-hover"
+        >
+          Book Visit
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const panel = document.getElementById('mobile-nav-panel');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+
+  function setMenuOpen(isOpen: boolean) {
+    if (!toggleBtn || !panel || !openIcon || !closeIcon) return;
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    panel.classList.toggle('hidden', !isOpen);
+    openIcon.classList.toggle('hidden', isOpen);
+    closeIcon.classList.toggle('hidden', !isOpen);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!currentlyOpen);
+  });
+
+  document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setMenuOpen(false);
+    }
+  });
+</script>

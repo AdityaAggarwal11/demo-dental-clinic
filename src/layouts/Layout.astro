@@ -1,0 +1,100 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = siteConfig.seo.title,
+  description = siteConfig.seo.description,
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: siteConfig.clinic.name,
+  description: siteConfig.seo.description,
+  url: siteConfig.seo.siteUrl,
+  telephone: '+91-99999-00000',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.clinic.locality,
+    addressLocality: siteConfig.clinic.city,
+    addressRegion: siteConfig.clinic.state,
+    postalCode: siteConfig.clinic.postalCode,
+    addressCountry: 'IN',
+  },
+  priceRange: '₹₹',
+  openingHours: ['Mo-Sa 10:00-20:00'],
+};
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0F3D3E" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={siteConfig.seo.keywords} />
+
+    <!-- Indian Locality SEO Meta -->
+    <meta name="geo.region" content={siteConfig.seo.geoRegion} />
+    <meta name="geo.placename" content={siteConfig.seo.geoPlacename} />
+    <meta name="geo.position" content={siteConfig.seo.geoPosition} />
+    <meta name="ICBM" content={siteConfig.seo.icbm} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content={siteConfig.clinic.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={siteConfig.seo.ogImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={siteConfig.seo.ogImage} />
+
+    <!-- Crisp Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-ivory text-ink font-sans antialiased">
+    <!-- Subtle Demonstration Banner -->
+    <div
+      role="banner"
+      class="bg-teal-deep text-ivory/95 border-b border-white/10"
+    >
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-1.5 text-center text-[11px] sm:text-xs font-medium tracking-wide">
+        <span class="inline-flex items-center gap-2">
+          <span
+            class="h-1.5 w-1.5 rounded-full bg-gold shrink-0"
+            aria-hidden="true"
+          ></span>
+          <span>{siteConfig.demoBanner}</span>
+        </span>
+      </div>
+    </div>
+
+    <slot />
+  </body>
+</html>

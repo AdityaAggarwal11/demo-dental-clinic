@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7FAF9;
+  --color-surface: #FFFFFF;
+  --color-teal-deep: #0F3D3E;
+  --color-teal-hover: #0B2E2F;
+  --color-teal-soft: #1C5557;
+  --color-sage: #E8F1EE;
+  --color-sage-strong: #D5E4DF;
+  --color-gold: #C59B5F;
+  --color-gold-soft: #F3EBDF;
+  --color-ink: #1A2626;
+  --color-ink-muted: #526363;
+  --color-line: #DCE6E3;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 10px 30px -18px rgba(15, 61, 62, 0.16);
+  --shadow-hero: 0 24px 60px -24px rgba(15, 61, 62, 0.28);
+  --shadow-float: 0 14px 34px -12px rgba(15, 61, 62, 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-sage-strong);
+    color: var(--color-teal-deep);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.treatment-card-enter {
+  animation: treatmentFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes treatmentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessible HTML details/summary FAQ accordion */
+.faq-summary {
+  list-style: none;
+}
+
+.faq-summary::-webkit-details-marker,
+.faq-summary::marker {
+  display: none;
+}
+
+details[open] .faq-answer {
+  animation: faqReveal 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Lightweight demo toast reveal */
+.demo-toast-enter {
+  animation: toastSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
